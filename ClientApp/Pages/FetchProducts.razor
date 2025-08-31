@@ -1,0 +1,74 @@
+@page "/fetchproducts"
+@inject HttpClient Http
+
+<h3>Product List</h3>
+
+<ul>
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <li style="color:red">@errorMessage</li>
+    }
+    else if (products != null)
+    {
+
+        foreach (var product in products)
+        {
+            <li>@product.Name - $@product.Price @product.Category?.Name - @product.Category?.Id</li>
+        }
+    }
+    else
+    {
+        <li>Loading...</li>
+    }
+</ul>
+
+@code {
+
+    private Product[]? products;
+    private string? errorMessage;
+
+    // Copilot recommended using OnInitializedAsync for data fetching to avoid redundant API calls
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // Copilot suggested using a cancellation token for robust timeout handling
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            var response = await Http.GetAsync("http://localhost:5145/api/productlist", cts.Token);
+            if (response.IsSuccessStatusCode)
+            {
+                // Copilot generated this deserialization logic for strongly-typed product arrays
+                products = await response.Content.ReadFromJsonAsync<Product[]>(cancellationToken: cts.Token);
+            }
+            else
+            {
+                errorMessage = $"Error: {response.StatusCode} - Unable to fetch products.";
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            errorMessage = "Request timed out. Please try again later.";
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"An error occurred: {ex.Message}";
+        }
+    }
+
+    // Copilot generated these model classes to match the API response structure
+    public class Product
+    {
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public double Price { get; set; }
+        public int Stock { get; set; }
+        public required Category Category { get; set; }
+    }
+
+    public class Category
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+    }
+}

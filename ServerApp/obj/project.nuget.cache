@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "pwh3qimOhMA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\tssxe\\OneDrive\\University\\Courera\\Microsoft\\Section 7\\module4\\FullStackApp\\ServerApp\\ServerApp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\tssxe\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.6\\microsoft.aspnetcore.openapi.9.0.6.nupkg.sha512",
+    "C:\\Users\\tssxe\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}
